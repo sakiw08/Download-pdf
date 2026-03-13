@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عرض PDF مع تحميل</title>
+    <style>
+        /* إعدادات الصفحة لاستخدام المساحة بالكامل */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden; /* منع ظهور أشرطة التمرير غير المرغوب فيها */
+        }
+
+        /* حاوية مرنة تقسم الشاشة إلى جزأين */
+        .container {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        /* الجزء الأيمن (عرض PDF) */
+        .pdf-viewer {
+            flex: 3; /* يأخذ 3/4 المساحة */
+            height: 100%;
+            background-color: #e9e9e9;
+            border-left: 2px solid #ccc; /* فاصل بصري */
+        }
+
+        /* تأكد من أن iframe يملأ المساحة */
+        .pdf-viewer iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* رسالة احتياطية في حال لم يتمكن المتصفح من عرض الـ PDF */
+        .fallback-message {
+            display: none;
+            padding: 20px;
+            text-align: center;
+            color: #333;
+        }
+
+        /* الجزء الأيسر (منطقة التحميل) */
+        .download-area {
+            flex: 1; /* يأخذ 1/4 المساحة */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f8f9fa;
+            padding: 20px;
+        }
+
+        /* تصميم زر التحميل */
+        .download-btn {
+            display: inline-block;
+            padding: 18px 36px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background-color 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            background-color: #0056b3;
+            transform: scale(1.05);
+        }
+
+        .download-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* تحسين العرض على الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            .pdf-viewer {
+                border-left: none;
+                border-bottom: 2px solid #ccc;
+                flex: 2;
+            }
+            .download-area {
+                flex: 0.5;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- الجزء الخاص بعرض ملف PDF -->
+        <div class="pdf-viewer">
+            <!-- استخدم iframe لعرض الملف (يدعمه معظم المتصفحات الحديثة) -->
+            <iframe src="MEM.pdf" title="عارض PDF">
+                <!-- محتوى احتياطي للمتصفحات القديمة أو عند فشل التحميل -->
+                <div class="fallback-message">
+                    <p>متصفحك لا يدعم عرض PDF. يمكنك <a href="document.pdf" download>تحميل الملف</a> مباشرة.</p>
+                </div>
+            </iframe>
+        </div>
+
+        <!-- الجزء الخاص بتحميل الملف -->
+        <div class="download-area">
+            <!-- زر التحميل: استخدم خاصية download لفرض التنزيل، واسم الملف هو document.pdf -->
+            <a href="MEM.pdf" download="MEM.pdf" class="download-btn">
+                ⬇️ تحميل الملف
+            </a>
+        </div>
+    </div>
+
+    <!-- ملاحظة: قم بتغيير اسم الملف "document.pdf" في مكانين (iframe و href) ليتوافق مع ملفك الفعلي -->
+</body>
+</html>
